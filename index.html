@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сити-класс</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html">
+            <img src="icons8-кроссовки-64.png" alt="">
+        </a>
+        <div class="slogan">
+            <p>Сити-класс</p>
+            <h1>Ваш шаг - ваша визитная карточка!</h1>
+        </div>
+        <div class="autoriz">
+            <div class="inp">
+                <input type="text" placeholder="Логин">
+                <input type="password" placeholder="Пароль">
+            </div>
+            <div class="but">
+                <button type="submit">Войти</button>
+                <button class="register-btn" type="button">Регистрация</button>
+            </div>
+        </div>
+        
+    </header>
+    <div class="razdel">
+        <a href="onas.html">О нас</a>
+        <a href="istoria.html">История фирмы</a>
+        <a href="sotr.html">Сотрудники</a>
+    </div>
+    <div class="cent">
+        <aside class="left-panel">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="cards.html">Каталог</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1>Добро пожаловать в Сити-класс — мир стиля и комфорта для ваших ног!</h1>
+            
+            <p>В нашем магазине вы найдете лучшие кроссовки для города, спорта и повседневной жизни. Мы собрали топовые бренды, актуальные модели и технологии, чтобы каждый шаг приносил удовольствие.</p>
+            
+            <div class="features">
+                <h2>✨ Почему выбирают нас?</h2>
+                <ul>
+                    <li>Широкий ассортимент — от классики до хайпа</li>
+                    <li>Качество материалов и проверенные производители</li>
+                    <li>Удобная примерка и быстрая доставка</li>
+                </ul>
+            </div>
+            
+            <p class="call-to-action">Бегайте, гуляйте, создавайте образы — в Сити-класс вы точно найдете свою идеальную пару!</p>
+            
+            <p class="signature">— Команда Сити-класс</p>
+        </main>
+        <!-- Модальное окно регистрации -->
+        <div id="registrationModal" class="modal">
+            <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registrationForm">
+                <div class="form-group">
+                <label for="reg-name">Имя:</label>
+                <input type="text" id="reg-name" required>
+                </div>
+                <div class="form-group">
+                <label for="reg-email">Email:</label>
+                <input type="email" id="reg-email" required>
+                </div>
+                <div class="form-group">
+                <label for="reg-login">Логин:</label>
+                <input type="text" id="reg-login" required>
+                </div>
+                <div class="form-group">
+                <label for="reg-password">Пароль:</label>
+                <input type="password" id="reg-password" required>
+                </div>
+                <div class="form-group">
+                <label for="reg-confirm">Повторите пароль:</label>
+                <input type="password" id="reg-confirm" required>
+                </div>
+                <button type="submit" class="submit-btn">Зарегистрироваться</button>
+            </form>
+            <div id="registrationMessage"></div>
+            </div>
+        </div>
+        <aside class="right-panel">
+            <div class="search-container">
+                <h3>Поиск по сайту</h3>
+                <form id="searchForm" class="search-form">
+                    <input type="text" id="searchInput" placeholder="Введите запрос...">
+                    <button type="submit" class="search-btn">Найти</button>
+                </form>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+            <div class="banner1">
+                <h1>Мы теперь на маркетплейсах!</h1>
+                <h2>Заказывайте наши товары на Ozon и Wildberries прямо сейчас, перейдя по ссылкам!</h2>
+                <div class="but1">
+                    <a href="https://www.ozon.ru/?__rr=1&abt_att=1&origin_referer=www.google.com">
+                        <button type="ozon">Ozon</button>
+                    </a>
+                    <a href="https://www.wildberries.ru/">
+                        <button type="wb">Wildberries</button>
+                    </a>
+                </div>
+            </div>
+            <div class="banner2">
+                <h1>Ищите нас в г. Кирове!</h1>
+                <h2>Уже 29 апреля открывается первая точка в г. Кирове. Открывайте карту и приходите по адресу г. Киров, ул. Ленина, 205, этаж 2</h2>
+                <div class="but1">
+                    <a href="https://yandex.ru/maps/46/kirov/house/ulitsa_lenina_205/YEAYcA9jSE0BQFtifXl2cXhnZg==/?indoorLevel=1&ll=49.683186%2C58.570442&z=17.13">
+                        <button type="maps">Карты</button>
+                    </a>
+                </div>
+            </div>
+        </aside>
+    </div>
+    
+    <footer>
+        <p>© 2023 Сити-класс. Все права защищены.</p>
+    </footer>
+    <script>
+        // Получаем элементы
+        const registerBtn = document.querySelector('.register-btn');
+        const modal = document.getElementById('registrationModal');
+        const closeBtn = document.querySelector('.close');
+        const registrationForm = document.getElementById('registrationForm');
+        const registrationMessage = document.getElementById('registrationMessage');
+        
+        // Открытие модального окна при клике на кнопку Регистрация
+        registerBtn.addEventListener('click', function() {
+          modal.style.display = 'block';
+        });
+        
+        // Закрытие модального окна при клике на крестик
+        closeBtn.addEventListener('click', function() {
+          modal.style.display = 'none';
+          registrationMessage.style.display = 'none';
+        });
+        
+        // Закрытие модального окна при клике вне его
+        window.addEventListener('click', function(event) {
+          if (event.target == modal) {
+            modal.style.display = 'none';
+            registrationMessage.style.display = 'none';
+          }
+        });
+        
+        // Обработка формы регистрации
+        registrationForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Получаем значения полей
+          const name = document.getElementById('reg-name').value;
+          const email = document.getElementById('reg-email').value;
+          const login = document.getElementById('reg-login').value;
+          const password = document.getElementById('reg-password').value;
+          const confirm = document.getElementById('reg-confirm').value;
+          
+          // Проверяем заполнены ли все поля
+          if (!name || !email || !login || !password || !confirm) {
+            showMessage('Пожалуйста, заполните все поля', 'error');
+            return;
+          }
+          
+          // Проверяем совпадение паролей
+          if (password !== confirm) {
+            showMessage('Пароли не совпадают', 'error');
+            return;
+          }
+          
+          // Если все проверки пройдены
+          showMessage('Пользователь успешно зарегистрирован!', 'success');
+          registrationForm.reset();
+          
+          // Через 2 секунды закрываем модальное окно
+          setTimeout(function() {
+            modal.style.display = 'none';
+            registrationMessage.style.display = 'none';
+          }, 2000);
+        });
+        
+        // Функция для отображения сообщений
+        function showMessage(text, type) {
+          registrationMessage.textContent = text;
+          registrationMessage.style.display = 'block';
+          registrationMessage.className = ''; // Очищаем классы
+          registrationMessage.classList.add(type);
+          
+          if (type === 'error') {
+            registrationMessage.style.backgroundColor = '#ffebee';
+            registrationMessage.style.color = '#c62828';
+          } else {
+            registrationMessage.style.backgroundColor = '#e8f5e9';
+            registrationMessage.style.color = '#2e7d32';
+          }
+        }
+    </script>
+    <script>
+        // Более продвинутый поиск
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+            const resultsContainer = document.getElementById('searchResults');
+            
+            if (!searchQuery) {
+                resultsContainer.innerHTML = '<p class="no-results">Введите поисковый запрос</p>';
+                resultsContainer.style.display = 'block';
+                return;
+            }
+            
+            // Страницы для поиска (можно расширить)
+            const searchIndex = [
+                {
+                    url: 'index.html',
+                    title: 'Главная',
+                    content: 'Добро пожаловать в Сити-класс — мир стиля и комфорта для ваших ног! Широкий ассортимент кроссовок для города, спорта и повседневной жизни. Топовые бренды, актуальные модели и технологии.'
+                },
+                {
+                    url: 'cards.html',
+                    title: 'Мужская обувь',
+                    content: 'Каталог мужских кроссовок Nike, Adidas, Puma. Кроссовки Nike React Vision, Nike AIR MAX INVIGOR, Nike Air Max Excee 365.'
+                },
+                {
+                    url: 'zhen.html',
+                    title: 'Женская обувь',
+                    content: 'Каталог женских кроссовок. Модные модели для женщин от ведущих брендов. Стиль и комфорт для повседневной носки.'
+                },
+                {
+                    url: 'dets.html',
+                    title: 'Детская обувь',
+                    content: 'Каталог детских кроссовок. Nike Revolution 7 Kids, Nike Flex Runner 3 Ps и другие модели для детей. Качество и удобство для активных детей.'
+                },
+                {
+                    url: 'contacts.html',
+                    title: 'Контакты',
+                    content: 'Контактная информация магазина Сити-класс. Телефон поддержки, электронная почта, адрес магазина, онлайн-чат и социальные сети.'
+                },
+                {
+                    url: 'onas.html',
+                    title: 'О нас',
+                    content: 'Информация о компании Сити-класс. Наша миссия, ценности и преимущества. Почему клиенты выбирают нас.'
+                },
+                {
+                    url: 'istoria.html',
+                    title: 'История фирмы',
+                    content: 'История создания и развития компании Сити-класс. Как мы начинали и каких успехов достигли.'
+                },
+                {
+                    url: 'sotr.html',
+                    title: 'Сотрудники',
+                    content: 'Наша команда профессионалов. Кто работает в Сити-класс. Фотографии и краткая информация о сотрудниках.'
+                },
+                {
+                    url: 'opisanie1.html',
+                    title: 'Кроссовки Nike React Vision',
+                    content: 'Описание кроссовок Nike React Vision. Характеристики, материалы, размеры. Мужские кроссовки для города и спорта.'
+                },
+                {
+                    url: 'opisanie2.html',
+                    title: 'Кроссовки Nike AIR MAX INVIGOR',
+                    content: 'Описание кроссовок Nike AIR MAX INVIGOR. Технологии амортизации, особенности модели. Мужские кроссовки для бега.'
+                },
+                {
+                    url: 'opisanie3.html',
+                    title: 'Кроссовки Nike Air Max Excee 365',
+                    content: 'Описание кроссовок Nike Air Max Excee 365. Стильные мужские кроссовки для повседневной носки. Цветовые решения.'
+                },
+                {
+                    url: 'istoria.html',
+                    title: 'История фирмы',
+                    content: `История "Сити-класс" — путь от маленького магазина до федеральной сети. 
+                            Вехи развития: 
+                            2015 — основание компании, первый магазин в Москве; 
+                            2017 — запуск интернет-магазина, доставка по России; 
+                            2019 — франшизы в СПб и Казани, 300 моделей; 
+                            2021 — запуск бренда CITY CLASS Premium; 
+                            2023 — выход на рынок СНГ, 47 магазинов.
+                            Наши достижения: лучший ритейлер года (2022), рост продаж 250%, более 50 тыс. клиентов, 12 городов присутствия.`
+                },
+                {
+                    url: 'onas.html',
+                    title: 'О компании Сити-класс',
+                    content: 'Мы — магазин премиальных кроссовок, работающий с 2015 года. Наша миссия — привносить стиль и комфорт в повседневную жизнь. Контактная информация: г. Москва, ул. Ходынский б-р, 4, этаж 3, +7 (8332) 12-34-56, info@city-class.ru. Время работы: Пн-Пт 10:00–20:00, Сб-Вс 10:00–18:00. Наши принципы: оригинальная продукция, консультации, гарантия качества, удобные условия возврата. Мы находимся рядом с метро ЦСКА, остановка "Ходынский бульвар", парковка на территории ТЦ "Авиапарк". Открытие нового магазина в Кирове — ул. Ленина, 205.'
+                },
+                {
+                    url: 'onas.html',
+                    title: 'Подробнее о компании Сити-класс',
+                    content: 'Подробная информация о компании Сити-класс, её миссии и принципах. Мы работаем с 2015 года, предлагаем оригинальную продукцию, профессиональные консультации, гарантию качества. Контакты: Москва, ул. Ходынский б-р, 4. Телефон: +7 (8332) 12-34-56. Email: info@city-class.ru. График: Пн-Пт: 10:00–20:00, Сб-Вс: 10:00–18:00. Адреса, карта проезда, маркетплейсы, новая точка в Кирове.'
+                },
+                {
+                    url: 'sotr.html',
+                    title: 'Сотрудники',
+                    content: 'Наша команда профессионалов. Кто работает в Сити-класс. Менеджер по продажам: 5+ лет в ритейле, консультирование клиентов и работа с кассой. Старший продавец: 3 года в компании, обучение сотрудников, контроль склада. Маркетолог: 7 лет в индустрии, продвижение бренда, SMM. Алексей Петров — управляющий директор, 15 лет опыта. Елена Смирнова — главный покупатель, эксперт в трендах. Иван Козлов — IT-директор, разработка сайта и системы лояльности. Открытые вакансии: продавец-консультант, мерчандайзер, SMM-менеджер. Присоединяйтесь к команде!'
+                },
+                {
+                    url: 'opisanie4.html',
+                    title: 'Кроссовки Nike Wmns Air Max Excee',
+                    content: 'Женские кроссовки Nike Wmns Air Max Excee. Современный стиль и максимальный комфорт. Подходят для повседневной носки. Цена: 11 400 ₽.'
+                },
+                {
+                    url: 'opisanie5.html',
+                    title: 'Кроссовки Nike Wmns Motiva',
+                    content: 'Женские кроссовки Nike Wmns Motiva. Универсальная модель для спорта и города. Удобная посадка и амортизация. Цена: 10 300 ₽.'
+                },
+                {
+                    url: 'opisanie6.html',
+                    title: 'Кроссовки Nike W Downshifter 13',
+                    content: 'Женские кроссовки Nike W Downshifter 13. Лёгкость, надёжность и доступная цена. Отличный выбор для активного образа жизни. Цена: 6 500 ₽.'
+                },
+                {
+                    url: 'cards.html',
+                    title: 'Каталог женской обуви',
+                    content: 'Женская обувь — Nike Wmns Air Max Excee, Nike Wmns Motiva, Nike W Downshifter 13. Удобные и стильные модели. Регистрация пользователей, баннеры с акциями, информация о магазине в Кирове.'
+                }
+
+            ];
+
+// Функция для поиска по индексу
+function performSearch(query) {
+    return searchIndex.filter(page => 
+        page.title.toLowerCase().includes(query) || 
+        page.content.toLowerCase().includes(query)
+    );
+}
+            
+            const results = searchIndex.filter(page => 
+                page.title.toLowerCase().includes(searchQuery) || 
+                page.content.toLowerCase().includes(searchQuery)
+            );
+            
+            if (results.length > 0) {
+                let html = '<ul>';
+                results.forEach(page => {
+                    // Выделяем совпадения в тексте
+                    const contentPreview = highlightMatches(page.content, searchQuery).substring(0, 100) + '...';
+                    html += `
+                        <li>
+                            <a href="${page.url}">${highlightMatches(page.title, searchQuery)}</a>
+                            <p>${contentPreview}</p>
+                        </li>
+                    `;
+                });
+                html += '</ul>';
+                resultsContainer.innerHTML = html;
+            } else {
+                resultsContainer.innerHTML = '<p class="no-results">Ничего не найдено</p>';
+            }
+            
+            resultsContainer.style.display = 'block';
+        });
+        
+        // Функция для выделения совпадений
+        function highlightMatches(text, query) {
+            if (!query) return text;
+            const regex = new RegExp(query, 'gi');
+            return text.replace(regex, match => `<span class="highlight">${match}</span>`);
+        }
+        
+        // Стиль для выделения совпадений
+        const style = document.createElement('style');
+        style.textContent = `
+            .highlight {
+                background-color: yellow;
+                font-weight: bold;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
